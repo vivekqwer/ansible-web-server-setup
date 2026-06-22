@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="700" height="450" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="350" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#2F4F6F">Ansible Nginx Web Server Provisioning</text>
+  <line x1="180" y1="46" x2="520" y2="46" stroke="#EE0000" stroke-width="2"/>
+
+  <!-- Arrowhead marker -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2F4F6F"/>
+    </marker>
+  </defs>
+
+  <!-- Control Node -->
+  <rect x="40" y="170" width="170" height="110" rx="10" fill="#2F4F6F"/>
+  <text x="125" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Control Node</text>
+  <text x="125" y="228" text-anchor="middle" font-size="13" fill="#ffffff">Ansible Engine</text>
+  <text x="125" y="250" text-anchor="middle" font-size="11" fill="#cdd9e5">site.yml + roles/nginx</text>
+  <text x="125" y="267" text-anchor="middle" font-size="11" fill="#cdd9e5">inventory.ini</text>
+
+  <!-- SSH arrows -->
+  <line x1="210" y1="200" x2="430" y2="120" stroke="#2F4F6F" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="210" y1="250" x2="430" y2="330" stroke="#2F4F6F" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="270" y="178" width="90" height="26" rx="13" fill="#EE0000"/>
+  <text x="315" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">SSH (22)</text>
+
+  <!-- Web Server 1 -->
+  <rect x="430" y="60" width="230" height="135" rx="10" fill="#ffffff" stroke="#2F4F6F" stroke-width="2"/>
+  <text x="545" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#2F4F6F">Web Server 1</text>
+  <text x="545" y="106" text-anchor="middle" font-size="11" fill="#333333">Nginx + vhost (conf.d)</text>
+  <text x="545" y="124" text-anchor="middle" font-size="11" fill="#333333">Firewall: ufw / firewalld</text>
+  <text x="545" y="142" text-anchor="middle" font-size="11" fill="#333333">Sample site (port 80)</text>
+  <rect x="455" y="155" width="180" height="26" rx="5" fill="#EE0000"/>
+  <text x="545" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">/var/www/sample-site</text>
+
+  <!-- Web Server 2 -->
+  <rect x="430" y="280" width="230" height="135" rx="10" fill="#ffffff" stroke="#2F4F6F" stroke-width="2"/>
+  <text x="545" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#2F4F6F">Web Server 2</text>
+  <text x="545" y="326" text-anchor="middle" font-size="11" fill="#333333">Nginx + vhost (conf.d)</text>
+  <text x="545" y="344" text-anchor="middle" font-size="11" fill="#333333">Firewall: ufw / firewalld</text>
+  <text x="545" y="362" text-anchor="middle" font-size="11" fill="#333333">Sample site (port 80)</text>
+  <rect x="455" y="375" width="180" height="26" rx="5" fill="#EE0000"/>
+  <text x="545" y="393" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">/var/www/sample-site</text>
+
+  <!-- Legend -->
+  <rect x="40" y="400" width="16" height="16" fill="#2F4F6F"/>
+  <text x="62" y="413" font-size="11" fill="#333333">Control / Ansible</text>
+  <rect x="180" y="400" width="16" height="16" fill="#EE0000"/>
+  <text x="202" y="413" font-size="11" fill="#333333">Configured resource</text>
+  <rect x="340" y="400" width="16" height="16" fill="#ffffff" stroke="#2F4F6F" stroke-width="2"/>
+  <text x="362" y="413" font-size="11" fill="#333333">Managed node (webservers group)</text>
+</svg>

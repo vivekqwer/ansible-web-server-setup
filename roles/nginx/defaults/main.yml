@@ -1,0 +1,18 @@
+---
+# Default variables for the nginx role
+
+nginx_server_name: "_"
+nginx_port: 80
+nginx_doc_root: "/var/www/sample-site"
+
+nginx_worker_processes: "auto"
+nginx_worker_connections: 1024
+
+site_title: "Provisioned by Ansible"
+
+# Firewall configuration
+allowed_tcp_ports:
+  - 22
+  - 80
+  - 443
+enable_firewall: true

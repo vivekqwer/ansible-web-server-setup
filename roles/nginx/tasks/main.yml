@@ -1,0 +1,94 @@
+---
+# Tasks for installing and configuring Nginx
+
+- name: Install Nginx
+  ansible.builtin.package:
+    name: nginx
+    state: present
+
+- name: Ensure document root directory exists
+  ansible.builtin.file:
+    path: "{{ nginx_doc_root }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy sample index.html from template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ nginx_doc_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Deploy Nginx virtual host configuration
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/conf.d/sample-site.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: "nginx -t -c /etc/nginx/nginx.conf"
+  notify: Reload nginx
+
+- name: Enable and start Nginx service
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+# Firewall configuration (Debian/Ubuntu via UFW)
+- name: Configure firewall with UFW (Debian family)
+  when:
+    - enable_firewall | bool
+    - ansible_os_family == "Debian"
+  block:
+    - name: Install UFW
+      ansible.builtin.package:
+        name: ufw
+        state: present
+
+    - name: Allow configured TCP ports through UFW
+      community.general.ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop: "{{ allowed_tcp_ports }}"
+
+    - name: Enable UFW with default deny incoming
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+# Firewall configuration (RedHat/CentOS via firewalld)
+- name: Configure firewall with firewalld (RedHat family)
+  when:
+    - enable_firewall | bool
+    - ansible_os_family == "RedHat"
+  block:
+    - name: Install firewalld
+      ansible.builtin.package:
+        name: firewalld
+        state: present
+
+    - name: Ensure firewalld is running and enabled
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+        enabled: true
+
+    - name: Allow configured TCP ports through firewalld
+      ansible.posix.firewalld:
+        port: "{{ item }}/tcp"
+        permanent: true
+        immediate: true
+        state: enabled
+      loop: "{{ allowed_tcp_ports }}"
+      notify: Reload firewall
+
+- name: Validate Nginx configuration
+  ansible.builtin.command:
+    cmd: nginx -t -c /etc/nginx/nginx.conf
+  changed_when: false

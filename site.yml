@@ -1,0 +1,24 @@
+---
+- name: Provision Nginx web servers
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  vars:
+    nginx_server_name: "{{ ansible_default_ipv4.address | default('localhost') }}"
+    site_title: "Welcome to {{ inventory_hostname }}"
+
+  pre_tasks:
+    - name: Update package cache (Debian/Ubuntu)
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+
+    - name: Update package cache (RedHat/CentOS)
+      ansible.builtin.yum:
+        update_cache: true
+      when: ansible_os_family == "RedHat"
+
+  roles:
+    - role: nginx
